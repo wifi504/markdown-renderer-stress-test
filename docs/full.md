@@ -1,4 +1,4 @@
-[Markdown 渲染器极限压力测试文档](甚至第一行是个链接)
+# [Markdown 渲染器极限压力测试文档](甚至第一行是个链接)
 
 > 本文用于测试 Markdown 解析器、AST 渲染器、富文本编辑器、聊天窗口 Markdown 渲染组件的极限能力。
 
@@ -15,6 +15,7 @@
 - HTML 混合
 - 脚注
 - 任务列表
+- 引用式链接
 - Emoji
 - 特殊字符
 - 转义字符
@@ -52,10 +53,6 @@
 ***粗斜体文本***
 
 ~~删除线文本~~
-
-下划线文本
-
-高亮文本
 
 上标：x^2^
 
@@ -462,6 +459,60 @@ Markdown链接：
 
 在这里有一个链接： [https://www.example.com](https://www.example.com/) ，当然，还有可能[你看到的文本](https://www.example.com/)就是链接！
 
+链接前面可以展示网站图标：
+
+https://bilibili.com
+
+https://baidu.com
+
+引用式链接（reference-style link）：正文用 `[文本][id]`，文末用 `[id]: url "title"` 定义。
+
+渲染约定：
+
+- `[id]: url "title"` 定义行本身不展示；流式结束后文末出现「来源」叠放图标（最多 3 个 + `+n`），悬停可查看列表
+- 仅两侧带括号的 `([文本][id])` 渲染为圆角 chip（图标+文案）；无括号的 `[文本][id]` 仍为普通链接
+
+数字 id：
+
+请参考 ([GitHub][1])、([MDN][2]) 与 ([Vue][3])。
+
+具名 id：
+
+也可写成 ([维基百科][wiki]) 或 ([Stack Overflow][so])。
+
+省略 id（用链接文字本身作 id）：
+
+常见站点还有 ([Google][])、([Bing][])。
+
+行内夹带括号（应渲染为 chip）：
+
+官方文档见 ([Go Packages][go-pkg])；仓库见 ([GitHub Repo][go-repo])。
+
+同一链接多次引用应指向同一地址：
+
+再次打开 [GitHub][1] 与 [MDN][2] ，不过这两个链接没有 () ，所以不会呈现成气泡
+
+语法示例（以下为代码展示，不参与引用解析）：
+
+```markdown
+请参考 [GitHub][1]、[MDN][2]。
+官方文档见 ([Go Packages][go-pkg])。
+
+[1]: https://github.com/ "GitHub"
+[2]: https://developer.mozilla.org/ "MDN Web Docs"
+[go-pkg]: https://pkg.go.dev/ "Go Packages"
+```
+
+[1]: https://github.com/ "GitHub"
+[2]: https://developer.mozilla.org/ "MDN Web Docs"
+[3]: https://vuejs.org/ "Vue.js"
+[wiki]: https://www.wikipedia.org/ "Wikipedia"
+[so]: https://stackoverflow.com/ "Stack Overflow"
+[Google]: https://www.google.com/ "Google"
+[Bing]: https://www.bing.com/ "Bing"
+[go-pkg]: https://pkg.go.dev/ "Go Packages"
+[go-repo]: https://github.com/golang/go "The Go Programming Language"
+
 ---
 
 # 13. 图片测试
@@ -469,6 +520,10 @@ Markdown链接：
 普通 Markdown 图片：
 
 ![测试图片](/image.svg)
+
+![动漫图片](https://file.moyubuluo.com/d/file/2025-10-25/7b17e07709b6820493ed2d2f1abedf6e.jpg)
+
+![必然失败的图片](https://noimage)
 
 带标题：
 
@@ -479,6 +534,8 @@ Markdown链接：
 ```markdown
 ![测试图片](/image.svg)
 ![Architecture](/architecture.svg "系统架构图")
+![动漫图片](https://file.moyubuluo.com/d/file/2025-10-25/7b17e07709b6820493ed2d2f1abedf6e.jpg)
+![必然失败的图片](https://noimage)
 ```
 
 ---
@@ -513,7 +570,7 @@ Hello World.
 
 转义后应显示为字面量，而不是 Markdown 语法：
 
-\* 不是斜体
+\*\* 不是粗体
 
 \_ 不是斜体
 
@@ -738,3 +795,25 @@ $$
 # End
 
 Markdown Renderer Stress Test Completed.
+
+[1001]: https://not-a-link "当然，这里我们放一些无效的引用来测试功能"
+[1002]: https://weixin.qq.com/ "微信：你好，今晚一起语音吗？"
+[1003]: https://im.qq.com/ "QQ：在吗？新表情包来咯"
+[1004]: https://weibo.com/ "微博：今日热搜已就位，来冲浪吗？"
+[1005]: https://www.douyin.com/ "抖音：刷到你了，点个赞吧"
+[1006]: https://www.kuaishou.com/ "快手：老铁好，双击关注不迷路"
+[1007]: https://www.bilibili.com/ "哔哩哔哩：干杯！今天看点啥？"
+[1008]: https://www.xiaohongshu.com/ "小红书：今天也要记录生活呀"
+[1009]: https://www.zhihu.com/ "知乎：你好，这个问题怎么看？"
+[1010]: https://www.douban.com/ "豆瓣：最近看了什么好书好片？"
+[1011]: https://music.163.com/ "网易云音乐：深夜电台，想听点什么？"
+[1012]: https://y.qq.com/ "QQ音乐：新歌上线，来听一首？"
+[1013]: https://www.kugou.com/ "酷狗音乐：嗨，今天听点动感的？"
+[1014]: https://www.iqiyi.com/ "爱奇艺：追剧时间到，今晚连更吗？"
+[1015]: https://v.qq.com/ "腾讯视频：会员日快乐，开刷吧"
+[1016]: https://www.youku.com/ "优酷：好久不见，今晚看综N吗？"
+[1017]: https://www.mgtv.com/ "芒果TV：姐姐们好，今晚营业了吗？"
+[1018]: https://www.huya.com/ "虎牙：老板大气，来看直播吗？"
+[1019]: https://www.douyu.com/ "斗鱼：鱼塘日报，主播开播啦"
+[1020]: https://www.ximalaya.com/ "喜马拉雅：你好，晚安故事准备好了"
+[1021]: https://tieba.baidu.com/ "百度贴吧：楼主你好，进来聊聊呗"
