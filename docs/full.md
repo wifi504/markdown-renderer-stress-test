@@ -1,4 +1,4 @@
-# Markdown 渲染器极限压力测试文档
+ Markdown 渲染器极限压力测试文档
 
 > 本文用于测试 Markdown 解析器、AST 渲染器、富文本编辑器、聊天窗口 Markdown 渲染组件的极限能力。
 
@@ -21,7 +21,7 @@
 - 多语言混排
 - 大量节点渲染性能
 
-------
+---
 
 # 1. Markdown 基础元素测试
 
@@ -39,7 +39,7 @@
 
 ###### 六级标题
 
-------
+---
 
 # 2. 文本格式测试
 
@@ -57,13 +57,9 @@
 
 高亮文本
 
-上标：
+上标：x^2^
 
-x2
-
-下标：
-
-H2O
+下标：H~2~O
 
 组合：
 
@@ -71,7 +67,7 @@ H2O
 
 ***这是粗体斜体组合***
 
-------
+---
 
 # 3. 引用块压力测试
 
@@ -96,12 +92,12 @@ H2O
 > 3. 第三项
 >
 > 引用中包含代码：
+>
+> ```javascript
+> console.log("Nested quote code");
+> ```
 
-```javascript
-console.log("Nested quote code");
-```
-
-------
+---
 
 # 4. 列表压力测试
 
@@ -135,7 +131,7 @@ console.log("Nested quote code");
    - Docker
    - Kubernetes
 
-------
+---
 
 # 5. 表格渲染测试
 
@@ -149,10 +145,10 @@ console.log("Nested quote code");
 
 ## 对齐测试
 
-| 左对齐    | 居中      | 右对齐    |
-| --------- | --------- | --------- |
-| A         | B         | C         |
-| Long Text | Long Text | Long Text |
+| 左对齐        | 居中          | 右对齐        |
+| :------------ | :-----------: | ------------: |
+| A             | B             | C             |
+| Long Text     | Long Text     | Long Text     |
 
 ## 超宽表格
 
@@ -161,7 +157,7 @@ console.log("Nested quote code");
 | 001  | Agent   | 智能代理系统 | 1.0.0   | Running | Admin | 2026-01-01 | 2026-08-12 |
 | 002  | Gateway | API网关      | 2.0.0   | Running | Root  | 2026-02-01 | 2026-08-12 |
 
-------
+---
 
 # 6. 代码块测试
 
@@ -281,89 +277,67 @@ print(
 )
 ```
 
-------
+---
 
 # 7. 行内代码测试
 
-这里包含：
+这里包含行内代码：`npm install`、`docker compose up`、`kubectl apply`、`SELECT * FROM users`、`git checkout feature/test`。
+
+无语言围栏代码块（对比用）：
 
 ```
 npm install
 docker compose up
 kubectl apply
-SELECT * FROM users
-git checkout feature/test
 ```
 
-------
+---
 
 # 8. 数学公式测试
 
 ## 行内公式
 
-爱因斯坦质能方程：
+爱因斯坦质能方程：$E=mc^2$
 
-$E=mc^2$
-
-欧拉公式：
-
-$e^{i\pi}+1=0$
+欧拉公式：$e^{i\pi}+1=0$
 
 ## 块级公式
 
+求和：
+
 $$
-
-# \sum_{i=1}^{n} i
-
-\frac{n(n+1)}{2}
-
+\sum_{i=1}^{n} i = \frac{n(n+1)}{2}
 $$
 
 矩阵：
 
 $$
-
-A=
-\begin{bmatrix}
-1&2&3\
-4&5&6\
-7&8&9
+A = \begin{bmatrix}
+1 & 2 & 3 \\
+4 & 5 & 6 \\
+7 & 8 & 9
 \end{bmatrix}
-
 $$
 
 积分：
 
 $$
-
-# \int_0^1 x^2 dx
-
-\frac13
-
+\int_0^1 x^2 \, dx = \frac{1}{3}
 $$
 
 极限：
 
 $$
-
-# \lim_{x\to0} \frac{\sin x}{x}
-
-1
-
+\lim_{x \to 0} \frac{\sin x}{x} = 1
 $$
 
 概率公式：
 
 $$
-
-# P(A|B)
-
-\frac{P(B|A)P(A)}
-{P(B)}
-
+P(A|B) = \frac{P(B|A)\,P(A)}{P(B)}
 $$
 
-------
+---
 
 # 9. Mermaid 图表测试
 
@@ -371,74 +345,34 @@ $$
 
 ```mermaid
 flowchart LR
-
-A[用户请求]
-
-B{Agent分析}
-
-C[调用工具]
-
-D[数据库]
-
-E[返回结果]
-
-F[生成回答]
-
-
-A --> B
-
-B --> C
-
-C --> D
-
-D --> E
-
-E --> F
-
-B --> F
+    A[用户请求] --> B{Agent分析}
+    B --> C[调用工具]
+    C --> D[数据库]
+    D --> E[返回结果]
+    E --> F[生成回答]
+    B --> F
 ```
 
-------
+---
 
 ## 时序图
 
 ```mermaid
 sequenceDiagram
+    participant User
+    participant Agent
+    participant API
+    participant DB
 
-participant User
-
-participant Agent
-
-participant API
-
-participant DB
-
-
-User->>Agent:
-发送任务
-
-
-Agent->>API:
-调用接口
-
-
-API->>DB:
-查询数据
-
-
-DB-->>API:
-返回结果
-
-
-API-->>Agent:
-返回数据
-
-
-Agent-->>User:
-生成答案
+    User->>Agent: 发送任务
+    Agent->>API: 调用接口
+    API->>DB: 查询数据
+    DB-->>API: 返回结果
+    API-->>Agent: 返回数据
+    Agent-->>User: 生成答案
 ```
 
-------
+---
 
 ## 状态图
 
@@ -458,72 +392,43 @@ Processing --> Finished
 Finished --> [*]
 ```
 
-------
+---
 
 ## 甘特图
 
 ```mermaid
 gantt
+    title 软件开发计划
+    dateFormat YYYY-MM-DD
 
-title 软件开发计划
+    section Backend
+    API设计 :done, a1, 2026-01-01, 10d
+    开发    :active, a2, after a1, 20d
+    测试    :a3, after a2, 10d
 
-dateFormat YYYY-MM-DD
-
-
-section Backend
-
-API设计 :
-done,
-a1,
-2026-01-01,
-10d
-
-
-开发:
-active,
-a2,
-after a1,
-20d
-
-
-测试:
-a3,
-after a2,
-10d
-
-
-
-section Frontend
-
-UI设计:
-b1,
-2026-01-05,
-15d
-
-开发:
-b2,
-after b1,
-20d
+    section Frontend
+    UI设计  :b1, 2026-01-05, 15d
+    开发    :b2, after b1, 20d
 ```
 
-------
+---
 
 # 10. HTML 混合测试
 
-------
+---
 
 # 11. 任务列表
 
 项目进度：
 
--  需求分析
--  系统设计
--  数据库设计
--  性能优化
--  自动化测试
--  正式发布
+- [x] 需求分析
+- [x] 系统设计
+- [x] 数据库设计
+- [ ] 性能优化
+- [ ] 自动化测试
+- [ ] 正式发布
 
-------
+---
 
 # 12. 链接测试
 
@@ -539,23 +444,26 @@ Markdown链接：
 
 [https://www.example.com](https://www.example.com/)
 
-------
+---
 
 # 13. 图片测试
 
 普通 Markdown 图片：
 
-```markdown
-![测试图片](image.png)
-```
+![测试图片](/image.svg)
 
 带标题：
 
+![Architecture](/architecture.svg "系统架构图")
+
+语法示例（以下为代码展示，不会渲染成图）：
+
 ```markdown
-![Architecture](architecture.png "系统架构图")
+![测试图片](/image.svg)
+![Architecture](/architecture.svg "系统架构图")
 ```
 
-------
+---
 
 # 14. Emoji 与特殊字符测试
 
@@ -581,29 +489,29 @@ Hello World.
 
 © ® ™ € ¥ £ → ← ↑ ↓ ∞ ≈ ≠
 
-------
+---
 
 # 15. 转义字符测试
 
-普通符号：
+转义后应显示为字面量，而不是 Markdown 语法：
 
-*
+\* 不是斜体
 
-_
+\_ 不是斜体
 
-\#
+\# 不是标题
 
-\>
+\> 不是引用
 
-|
+\| 不是表格单元格分隔
 
-`
+反引号字面量（用双反引号包裹）：`` ` ``
 
-显示：
+显示「不是标题」：
 
 \# Not Header
 
-------
+---
 
 # 16. 超长文本渲染测试
 
@@ -663,7 +571,7 @@ Result
 - 模型可靠性
 - 工具安全边界
 
-------
+---
 
 # 17. 嵌套综合测试
 
@@ -692,7 +600,7 @@ Result
 > y=f(x)
 > $$
 
-------
+---
 
 # 18. JSON 数据块
 
@@ -712,7 +620,7 @@ Result
 }
 ```
 
-------
+---
 
 # 19. YAML 数据块
 
@@ -731,7 +639,7 @@ database:
   pool: 20
 ```
 
-------
+---
 
 # 20. XML 数据块
 
@@ -747,7 +655,7 @@ database:
 </agent>
 ```
 
-------
+---
 
 # 21. 最终性能测试段
 
@@ -802,20 +710,12 @@ Browser Display
 一个优秀的 Markdown 渲染系统，本质上不是简单替换字符串，而是完成：
 
 $$
-
-Markdown
-\rightarrow
-AST
-\rightarrow
-Component Tree
-\rightarrow
-DOM
-
+\text{Markdown} \rightarrow \text{AST} \rightarrow \text{Component Tree} \rightarrow \text{DOM}
 $$
 
 这也是现代 Vue、React 富文本编辑器、高性能 AI Chat UI 的核心思想。
 
-------
+---
 
 # End
 
