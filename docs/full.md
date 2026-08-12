@@ -1,4 +1,4 @@
- Markdown 渲染器极限压力测试文档
+[Markdown 渲染器极限压力测试文档](甚至第一行是个链接)
 
 > 本文用于测试 Markdown 解析器、AST 渲染器、富文本编辑器、聊天窗口 Markdown 渲染组件的极限能力。
 
@@ -277,6 +277,18 @@ print(
 )
 ```
 
+## Java
+
+但是有人写了非常长的一行
+
+```java
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, World! This is a very long line of code designed to demonstrate what an extremely long Java statement looks like when someone writes unnecessarily verbose code: " + "Java is a powerful, object-oriented programming language that runs on the Java Virtual Machine (JVM), allowing developers to write once and run anywhere across different operating systems and hardware platforms, and this sentence keeps getting longer and longer just to make this single line ridiculously huge for testing editors, formatters, syntax highlighters, code wrapping behavior, horizontal scrolling performance, and IDE rendering capabilities. " + "The quick brown fox jumps over the lazy dog while the compiler patiently waits for the next token to arrive because this line contains an absurd amount of string concatenation that no professional developer would normally write in production code unless they were intentionally testing something.");
+    }
+}
+```
+
 ---
 
 # 7. 行内代码测试
@@ -415,6 +427,12 @@ gantt
 
 # 10. HTML 混合测试
 
+<h3>用户信息</h3>
+
+<p>
+这是一个 HTML 包裹的 Markdown 区域。
+</p>
+
 ---
 
 # 11. 任务列表
@@ -434,15 +452,15 @@ gantt
 
 普通链接：
 
-[https://www.example.com](https://www.example.com/)
+https://www.example.com/
 
 Markdown链接：
 
 [Example Website](https://www.example.com/)
 
-自动链接：
+在行内存在链接：
 
-[https://www.example.com](https://www.example.com/)
+在这里有一个链接： [https://www.example.com](https://www.example.com/) ，当然，还有可能[你看到的文本](https://www.example.com/)就是链接！
 
 ---
 
